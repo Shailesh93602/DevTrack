@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { ESLint } from "eslint";
 import { describe, expect, it } from "vitest";
 
-// eslint-config-next 16.4.2 brings react-hooks/set-state-in-effect. These four
+// eslint-config-next (16.4.2 onward) brings react-hooks/set-state-in-effect. These four
 // components were rewritten to the patterns React recommends (store the
 // previous prop, derive, useSyncExternalStore); the rule must stay on and
 // they must stay clean under it.
@@ -31,9 +31,12 @@ describe(
       }
     });
 
-    it("eslint-config-next is pinned exactly to 16.4.2", () => {
+    it("eslint-config-next is pinned exactly, to the same version as next", () => {
       const pkg = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8"));
-      expect(pkg.devDependencies["eslint-config-next"]).toBe("16.4.2");
+      const config = pkg.devDependencies["eslint-config-next"];
+      // No range: a caret would let the rule set change without a commit.
+      expect(config).toMatch(/^\d+\.\d+\.\d+$/);
+      expect(config).toBe(pkg.dependencies.next);
     });
 
     it("reports nothing in the rewritten components", async () => {
