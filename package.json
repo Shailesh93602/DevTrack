@@ -62,6 +62,9 @@
     "vitest": "^3.2.7"
   },
   "overrides": {
-    "fast-uri": "^3.1.9"
+    "fast-uri": "^3.1.9",
+    "cross-spawn": "^7.1.2",
+    "ws": "^8.23.0",
+    "effect": "^3.22.1"
   }
 }
